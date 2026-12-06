@@ -21,6 +21,33 @@ double complex zeta (double complex s, int terms){
 
 int main(void) {
 
+
+    FILE *file = fopen ("zeta.svg", "w");
+
+    if (file == NULL){
+        printf("File creation failed.\n");
+    }
+
+       fprintf(file, "<svg xmlns='http://www.w3.org/2000/svg' "
+                  "width='1000' height='600'>\n");
+
+    // Hatter
+    fprintf(file, "<rect width='1000' height='600' "
+                  "fill='#101820'/>\n");
+
+    // Vizszintes tengely
+    fprintf(file, "<line x1='60' y1='540' "
+                  "x2='960' y2='540' stroke='white'/>\n");
+
+    // Fuggoleges tengely
+    fprintf(file, "<line x1='60' y1='60' "
+                  "x2='60' y2='540' stroke='white'/>\n");
+
+    // A grafikon vonala
+    fprintf(file, "<polyline fill='none' "
+                  "stroke='#00e5ff' stroke-width='2' points='");
+
+
     for (int k = 0; k <= 300; k ++){
         
         double t = k/10.0;
@@ -29,11 +56,14 @@ int main(void) {
        
         double complex result = zeta (s, 1000000);
 
-        printf("t = %5.1f | Magnitude: %.10f\n", t, cabs(result));
+        double magnitude = cabs(result);
+
+        double x = 60.0 + t * 30.0;
+        double y = 540.0 - magnitude * 160.0;
+
+        fprintf(file, "%.2f,%.2f ", x, y);
 
     }
-
-
 
 
 
